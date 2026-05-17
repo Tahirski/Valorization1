@@ -1,9 +1,16 @@
 import { useNavigate } from "react-router-dom";
 import { User, Settings, LogOut, HelpCircle } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { useAuth } from "@/contexts/AuthContext";
 
 export function AccountDropdown() {
   const navigate = useNavigate();
+  const { user, logout } = useAuth();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/auth");
+  };
 
   return (
     <DropdownMenu>
@@ -14,8 +21,8 @@ export function AccountDropdown() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuLabel>
-          <p className="text-sm font-medium">Abebe Kebede</p>
-          <p className="text-xs text-muted-foreground font-normal">abebe@harvestcycle.com</p>
+          <p className="text-sm font-medium">{user?.name || "User"}</p>
+          <p className="text-xs text-muted-foreground font-normal">{user?.email || "user@example.com"}</p>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => navigate("/dashboard/settings")} className="cursor-pointer">
@@ -25,7 +32,7 @@ export function AccountDropdown() {
           <HelpCircle className="mr-2 h-4 w-4" /> Help & Support
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => navigate("/auth")} className="cursor-pointer text-destructive focus:text-destructive">
+        <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-destructive focus:text-destructive">
           <LogOut className="mr-2 h-4 w-4" /> Log Out
         </DropdownMenuItem>
       </DropdownMenuContent>

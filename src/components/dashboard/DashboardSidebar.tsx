@@ -5,6 +5,8 @@ import {
   BarChart3,
   Settings,
   Recycle,
+  BookOpen,
+  Cpu,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import {
@@ -25,6 +27,8 @@ const items = [
   { title: "Production", url: "/dashboard/production", icon: Factory },
   { title: "Monitoring", url: "/dashboard/monitoring", icon: Wifi },
   { title: "Analytics", url: "/dashboard/analytics", icon: BarChart3 },
+  { title: "Education", url: "/dashboard/education", icon: BookOpen },
+  { title: "Devices", url: "/dashboard/devices", icon: Cpu },
   { title: "Settings", url: "/dashboard/settings", icon: Settings },
 ];
 
